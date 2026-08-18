@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI 作品集 - 精選互動式網頁遊戲與生活應用程式展示中心">
+    <title>AI 作品集</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-primary: #090d16;
+            --bg-secondary: #0f172a;
+            --bg-card: rgba(15, 23, 42, 0.75);
+            --bg-card-hover: rgba(30, 41, 59, 0.85);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --border-hover: rgba(99, 102, 241, 0.4);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --accent-blue: #38bdf8;
+            --accent-purple: #818cf8;
+            --accent-pink: #f472b6;
+            --accent-amber: #fbbf24;
+            --accent-emerald: #34d399;
+            --gradient-main: linear-gradient(135deg, #38bdf8 0%, #818cf8 50%, #c084fc 100%);
+            --shadow-card: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+            --shadow-hover: 0 20px 40px -15px rgba(56, 189, 248, 0.25);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            position: relative;
+            line-height: 1.6;
+        }
+
+        /* Ambient Glowing Background Elements */
+        .bg-glow {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(120px);
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.45;
+            animation: pulseGlow 10s ease-in-out infinite alternate;
+        }
+
+        .bg-glow-1 {
+            top: -10%;
+            left: 10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.6) 0%, rgba(56, 189, 248, 0) 70%);
+        }
+
+        .bg-glow-2 {
+            top: 40%;
+            right: -5%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(129, 140, 248, 0.5) 0%, rgba(129, 140, 248, 0) 70%);
+            animation-delay: -3s;
+        }
+
+        .bg-glow-3 {
+            bottom: -10%;
+            left: 30%;
+            width: 550px;
+            height: 550px;
+            background: radial-gradient(circle, rgba(244, 114, 182, 0.4) 0%, rgba(244, 114, 182, 0) 70%);
+            animation-delay: -6s;
+        }
+
+        @keyframes pulseGlow {
+            0% {
+                transform: scale(0.9) translate(0, 0);
+                opacity: 0.35;
+            }
+            50% {
+                transform: scale(1.1) translate(20px, -20px);
+                opacity: 0.5;
+            }
+            100% {
+                transform: scale(1) translate(-20px, 20px);
+                opacity: 0.4;
+            }
+        }
+
+        /* Grid Background Pattern */
+        .bg-grid {
+            position: fixed;
+            inset: 0;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Container Layout */
+        .container {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Navigation Bar */
+        .navbar {
+            padding: 1.5rem 0;
+            border-bottom: 1px solid var(--border-color);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(9, 13, 22, 0.7);
+        }
+
+        .nav-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            color: var(--text-primary);
+        }
+
+        .brand-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: var(--gradient-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            color: #fff;
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.4);
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-4px); }
+        }
+
+        .brand-text {
+            font-size: 1.35rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            background: var(--gradient-main);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-badge {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--border-color);
+            padding: 0.35rem 0.85rem;
+            border-radius: 9999px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-badge .status-dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--accent-emerald);
+            border-radius: 50%;
+            box-shadow: 0 0 8px var(--accent-emerald);
+            display: inline-block;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 4.5rem 0 3rem;
+            text-align: center;
+        }
+
+        .hero-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.4rem 1rem;
+            background: rgba(99, 102, 241, 0.1);
+            border: 1px solid rgba(99, 102, 241, 0.25);
+            border-radius: 9999px;
+            color: #a5b4fc;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 0 20px rgba(99, 102, 241, 0.15);
+        }
+
+        .hero-title {
+            font-size: 3.25rem;
+            font-weight: 900;
+            letter-spacing: -0.03em;
+            line-height: 1.15;
+            margin-bottom: 1.25rem;
+            background: linear-gradient(135deg, #ffffff 20%, #cbd5e1 50%, #94a3b8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-title .gradient-text {
+            background: var(--gradient-main);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        .hero-desc {
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            max-width: 680px;
+            margin: 0 auto 2.5rem;
+            font-weight: 400;
+        }
+
+        /* Stats Row */
+        .stats-bar {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-bottom: 3.5rem;
+        }
+
+        .stat-item {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid var(--border-color);
+            backdrop-filter: blur(10px);
+            padding: 0.75rem 1.5rem;
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .stat-icon {
+            font-size: 1.25rem;
+        }
+
+        .stat-number {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* Filter Controls */
+        .filter-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .category-tabs {
+            display: flex;
+            gap: 0.5rem;
+            background: rgba(15, 23, 42, 0.8);
+            padding: 0.35rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            padding: 0.5rem 1.2rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            font-family: inherit;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .tab-btn:hover {
+            color: var(--text-primary);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .tab-btn.active {
+            background: var(--gradient-main);
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(56, 189, 248, 0.3);
+        }
+
+        .search-box {
+            position: relative;
+            min-width: 260px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 0.65rem 1rem 0.65rem 2.5rem;
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            color: #fff;
+            font-size: 0.9rem;
+            font-family: inherit;
+            outline: none;
+            transition: all 0.2s ease;
+        }
+
+        .search-box input:focus {
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.2);
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 0.9rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Portfolio Cards Grid */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+            gap: 2rem;
+            margin-bottom: 5rem;
+        }
+
+        .project-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            overflow: hidden;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            box-shadow: var(--shadow-card);
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--border-hover);
+            box-shadow: var(--shadow-hover);
+            background: var(--bg-card-hover);
+        }
+
+        /* Card Visual / Banner */
+        .card-banner {
+            height: 180px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Specific Banner Themes */
+        .banner-bbq {
+            background: linear-gradient(135deg, #1c0d0a 0%, #38130c 50%, #541b0f 100%);
+            border-bottom: 1px solid rgba(255, 77, 13, 0.2);
+        }
+        .banner-roach {
+            background: linear-gradient(135deg, #090d1a 0%, #0d1e3d 50%, #1e1145 100%);
+            border-bottom: 1px solid rgba(6, 182, 212, 0.2);
+        }
+        .banner-water {
+            background: linear-gradient(135deg, #071e33 0%, #03446a 50%, #0284c7 100%);
+            border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+        }
+
+        .banner-visual {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            transition: transform 0.4s ease;
+        }
+
+        .project-card:hover .banner-visual {
+            transform: scale(1.1);
+        }
+
+        .banner-icon {
+            font-size: 3.5rem;
+            margin-bottom: 0.25rem;
+            display: inline-block;
+            filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.4));
+        }
+
+        .banner-particles {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            opacity: 0.15;
+            mix-blend-mode: overlay;
+        }
+
+        .banner-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 0.3rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #fff;
+            z-index: 3;
+        }
+
+        .banner-type {
+            position: absolute;
+            bottom: 1rem;
+            left: 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 0.25rem 0.65rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.9);
+            z-index: 3;
+        }
+
+        /* Card Body */
+        .card-body {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .card-title {
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-bottom: 0.6rem;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .card-subtitle {
+            font-size: 0.85rem;
+            color: var(--accent-blue);
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .card-desc {
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 1.25rem;
+            flex-grow: 1;
+        }
+
+        /* Tags */
+        .tag-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .tag {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            font-size: 0.75rem;
+            font-weight: 500;
+            padding: 0.25rem 0.6rem;
+            border-radius: 6px;
+        }
+
+        /* Card Actions */
+        .card-actions {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 0.75rem;
+            align-items: center;
+            border-top: 1px solid var(--border-color);
+            padding-top: 1.25rem;
+        }
+
+        .btn-primary {
+            background: var(--gradient-main);
+            color: #fff;
+            text-decoration: none;
+            padding: 0.75rem 1.25rem;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            transition: all 0.25s ease;
+            box-shadow: 0 4px 15px rgba(56, 189, 248, 0.3);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            opacity: 0.95;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(56, 189, 248, 0.45);
+        }
+
+        .btn-preview {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            padding: 0.75rem 1rem;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-preview:hover {
+            background: rgba(255, 255, 255, 0.12);
+            color: var(--text-primary);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Empty Search State */
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 4rem 1rem;
+            display: none;
+        }
+
+        .empty-icon {
+            font-size: 3rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        /* Modal for In-page Preview */
+        .preview-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            background: rgba(5, 8, 15, 0.85);
+            backdrop-filter: blur(16px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .preview-modal.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-container {
+            width: 100%;
+            max-width: 1100px;
+            height: 88vh;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-hover);
+            border-radius: 20px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.8);
+            transform: scale(0.95);
+            transition: transform 0.3s ease;
+        }
+
+        .preview-modal.active .modal-container {
+            transform: scale(1);
+        }
+
+        .modal-header {
+            padding: 1rem 1.5rem;
+            background: rgba(15, 23, 42, 0.95);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .modal-title-wrap {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .modal-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .modal-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .modal-btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            padding: 0.5rem 0.9rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: all 0.2s ease;
+        }
+
+        .modal-btn:hover {
+            background: rgba(255, 255, 255, 0.15);
+            color: #fff;
+        }
+
+        .modal-close {
+            background: rgba(239, 68, 68, 0.15);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #f87171;
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .modal-close:hover {
+            background: rgba(239, 68, 68, 0.3);
+            color: #fff;
+        }
+
+        .modal-frame {
+            flex-grow: 1;
+            border: none;
+            width: 100%;
+            height: 100%;
+            background: #000;
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: auto;
+            border-top: 1px solid var(--border-color);
+            padding: 2.5rem 0;
+            background: rgba(9, 13, 22, 0.8);
+            backdrop-filter: blur(12px);
+            text-align: center;
+        }
+
+        .footer-text {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .footer-text strong {
+            color: var(--text-secondary);
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.35rem;
+            }
+            .hero {
+                padding: 3rem 0 2rem;
+            }
+            .filter-section {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .category-tabs {
+                overflow-x: auto;
+                justify-content: flex-start;
+            }
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            .stats-bar {
+                gap: 0.75rem;
+            }
+            .stat-item {
+                flex: 1 1 calc(50% - 0.75rem);
+                padding: 0.6rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Ambient Glowing Background Orbs -->
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+    <div class="bg-glow bg-glow-3"></div>
+    <div class="bg-grid"></div>
+
+    <!-- Navigation Bar -->
+    <header class="navbar">
+        <div class="container nav-content">
+            <a href="index.html" class="brand">
+                <div class="brand-icon">
+                    <i class="fa-solid fa-shapes"></i>
+                </div>
+                <span class="brand-text">AI 作品集</span>
+            </a>
+            <div class="nav-badge">
+                <span class="status-dot"></span>
+                <span>3 個精選作品上線中</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-chip">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                <span>智慧互動 · 純前端極速體驗</span>
+            </div>
+            <h1 class="hero-title">
+                探索精選 <span class="gradient-text">AI 網頁作品</span>
+            </h1>
+            <p class="hero-desc">
+                集合休閒模擬、動作街機以及生活效率工具，點擊卡片即可即時體驗豐富的互動視覺與趣味機制。
+            </p>
+
+            <!-- Stats Bar -->
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <span class="stat-icon">🎮</span>
+                    <div>
+                        <div class="stat-number">2</div>
+                        <div class="stat-label">互動遊戲</div>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-icon">💧</span>
+                    <div>
+                        <div class="stat-number">1</div>
+                        <div class="stat-label">生活工具</div>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-icon">⚡</span>
+                    <div>
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label">純前端響應式</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Filters & Search Section -->
+        <section class="filter-section">
+            <div class="category-tabs" role="tablist">
+                <button class="tab-btn active" data-filter="all">
+                    <i class="fa-solid fa-layer-group"></i> 全部 (3)
+                </button>
+                <button class="tab-btn" data-filter="game">
+                    <i class="fa-solid fa-gamepad"></i> 互動遊戲 (2)
+                </button>
+                <button class="tab-btn" data-filter="tool">
+                    <i class="fa-solid fa-screwdriver-wrench"></i> 生活工具 (1)
+                </button>
+            </div>
+
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="searchInput" placeholder="搜尋作品名稱或標籤..." aria-label="搜尋作品">
+            </div>
+        </section>
+
+        <!-- Portfolio Cards Grid -->
+        <section class="portfolio-grid" id="portfolioGrid">
+            
+            <!-- Card 1: bbqgame.html -->
+            <article class="project-card" data-category="game" data-keywords="雪人的深夜燒鳥 燒肉 居酒屋 料理 烤肉 bbqgame 遊戲">
+                <div class="card-banner banner-bbq">
+                    <span class="banner-badge"><i class="fa-solid fa-fire text-amber-400"></i> 日式居酒屋</span>
+                    <span class="banner-type">模擬經營</span>
+                    <div class="banner-visual">
+                        <span class="banner-icon">🍢</span>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="card-subtitle">Simulation & Timing Game</div>
+                    <h2 class="card-title">
+                        雪人的深夜燒鳥
+                        <i class="fa-solid fa-award text-amber-400" title="精選作品"></i>
+                    </h2>
+                    <p class="card-desc">
+                        日式居酒屋風味的串燒烤肉遊戲。體驗逼真炭火翻烤、精準控制肉串熟度、解鎖多種食材與享受療癒料理節奏。
+                    </p>
+                    <div class="tag-list">
+                        <span class="tag"><i class="fa-solid fa-utensils"></i> 串燒料理</span>
+                        <span class="tag"><i class="fa-solid fa-music"></i> 居酒屋音效</span>
+                        <span class="tag"><i class="fa-solid fa-palette"></i> 精緻視覺</span>
+                    </div>
+                    <div class="card-actions">
+                        <a href="bbqgame.html" class="btn-primary" id="open-bbqgame">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i> 開啟
+                        </a>
+                        <button class="btn-preview" onclick="openPreview('bbqgame.html', '雪人的深夜燒鳥')">
+                            <i class="fa-solid fa-eye"></i> 預覽
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Card 2: roachgame.html -->
+            <article class="project-card" data-category="game" data-keywords="打蟑螂大作戰 蟑螂 動作 射擊 街機 roachgame 遊戲 抒壓">
+                <div class="card-banner banner-roach">
+                    <span class="banner-badge"><i class="fa-solid fa-bolt text-cyan-400"></i> 賽博龐克風</span>
+                    <span class="banner-type">動作街機</span>
+                    <div class="banner-visual">
+                        <span class="banner-icon">🪳</span>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="card-subtitle">Arcade & Action Battle</div>
+                    <h2 class="card-title">
+                        打蟑螂大作戰
+                        <i class="fa-solid fa-crosshairs text-cyan-400" title="熱門動作"></i>
+                    </h2>
+                    <p class="card-desc">
+                        極具爽快感與打擊節奏的消除反應遊戲。採用 HTML5 Canvas 高效粒子與霓虹流光特效，考驗手速與即時反應！
+                    </p>
+                    <div class="tag-list">
+                        <span class="tag"><i class="fa-solid fa-wand-sparkles"></i> Canvas 粒子</span>
+                        <span class="tag"><i class="fa-solid fa-fire-flame-curved"></i> 連擊機制</span>
+                        <span class="tag"><i class="fa-solid fa-bolt"></i> 舒壓暢快</span>
+                    </div>
+                    <div class="card-actions">
+                        <a href="roachgame.html" class="btn-primary" id="open-roachgame">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i> 開啟
+                        </a>
+                        <button class="btn-preview" onclick="openPreview('roachgame.html', '打蟑螂大作戰')">
+                            <i class="fa-solid fa-eye"></i> 預覽
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Card 3: water.html -->
+            <article class="project-card" data-category="tool" data-keywords="Hydrate Track 喝水助手 飲水 健康 紀錄 習慣 提醒 water 工具">
+                <div class="card-banner banner-water">
+                    <span class="banner-badge"><i class="fa-solid fa-droplet text-sky-300"></i> 物理動態波浪</span>
+                    <span class="banner-type">生活效率</span>
+                    <div class="banner-visual">
+                        <span class="banner-icon">💧</span>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="card-subtitle">Health & Hydration Tracker</div>
+                    <h2 class="card-title">
+                        Hydrate Track 喝水助手
+                        <i class="fa-solid fa-heart-pulse text-sky-400" title="健康推薦"></i>
+                    </h2>
+                    <p class="card-desc">
+                        專為健康生活打造的智慧飲水記錄儀。具備動態物理水波紋視覺、每日進度計算、統計圖表與快捷飲水紀錄。
+                    </p>
+                    <div class="tag-list">
+                        <span class="tag"><i class="fa-solid fa-water"></i> 動態波紋</span>
+                        <span class="tag"><i class="fa-solid fa-chart-simple"></i> 數據統計</span>
+                        <span class="tag"><i class="fa-solid fa-bell"></i> 定時提醒</span>
+                    </div>
+                    <div class="card-actions">
+                        <a href="water.html" class="btn-primary" id="open-water">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i> 開啟
+                        </a>
+                        <button class="btn-preview" onclick="openPreview('water.html', 'Hydrate Track 喝水助手')">
+                            <i class="fa-solid fa-eye"></i> 預覽
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Empty Search State -->
+            <div class="empty-state" id="emptyState">
+                <div class="empty-icon">
+                    <i class="fa-regular fa-folder-open"></i>
+                </div>
+                <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem;">找不到相符的作品</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">請嘗試更換搜尋關鍵字或切換分類標籤</p>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- In-Page Live Preview Modal -->
+    <div class="preview-modal" id="previewModal" role="dialog" aria-modal="true">
+        <div class="modal-container">
+            <div class="modal-header">
+                <div class="modal-title-wrap">
+                    <i class="fa-solid fa-desktop" style="color: var(--accent-blue);"></i>
+                    <span class="modal-title" id="modalTitle">即時預覽</span>
+                </div>
+                <div class="modal-actions">
+                    <a href="#" id="modalDirectLink" class="modal-btn">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> 全螢幕開啟
+                    </a>
+                    <button class="modal-close" onclick="closePreview()" aria-label="關閉預覽">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+            <iframe id="previewIframe" class="modal-frame" src="" title="作品預覽視窗"></iframe>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p class="footer-text">
+                © 2026 <strong>AI 作品集</strong> · 採用現代響應式 HTML5 / CSS3 / JavaScript 開發
+            </p>
+        </div>
+    </footer>
+
+    <!-- Interactive Logic -->
+    <script>
+        // Category Filter & Search Logic
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const cards = document.querySelectorAll('.project-card');
+        const searchInput = document.getElementById('searchInput');
+        const emptyState = document.getElementById('emptyState');
+
+        let currentFilter = 'all';
+        let searchQuery = '';
+
+        function filterProjects() {
+            let visibleCount = 0;
+
+            cards.forEach(card => {
+                const category = card.getAttribute('data-category');
+                const keywords = card.getAttribute('data-keywords').toLowerCase();
+                const title = card.querySelector('.card-title').textContent.toLowerCase();
+                const desc = card.querySelector('.card-desc').textContent.toLowerCase();
+
+                const matchesFilter = (currentFilter === 'all' || category === currentFilter);
+                const matchesSearch = !searchQuery || 
+                    keywords.includes(searchQuery) || 
+                    title.includes(searchQuery) || 
+                    desc.includes(searchQuery);
+
+                if (matchesFilter && matchesSearch) {
+                    card.style.display = 'flex';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            if (visibleCount === 0) {
+                emptyState.style.display = 'block';
+            } else {
+                emptyState.style.display = 'none';
+            }
+        }
+
+        // Tab click handlers
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                tabBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentFilter = btn.getAttribute('data-filter');
+                filterProjects();
+            });
+        });
+
+        // Search input handler
+        searchInput.addEventListener('input', (e) => {
+            searchQuery = e.target.value.trim().toLowerCase();
+            filterProjects();
+        });
+
+        // Preview Modal Functions
+        const previewModal = document.getElementById('previewModal');
+        const previewIframe = document.getElementById('previewIframe');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalDirectLink = document.getElementById('modalDirectLink');
+
+        function openPreview(url, title) {
+            modalTitle.textContent = title;
+            modalDirectLink.href = url;
+            previewIframe.src = url;
+            previewModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closePreview() {
+            previewModal.classList.remove('active');
+            previewIframe.src = '';
+            document.body.style.overflow = '';
+        }
+
+        // Close modal when clicking outside of container
+        previewModal.addEventListener('click', (e) => {
+            if (e.target === previewModal) {
+                closePreview();
+            }
+        });
+
+        // Close on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && previewModal.classList.contains('active')) {
+                closePreview();
+            }
+        });
+    </script>
+</body>
+</html>
